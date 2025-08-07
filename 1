@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>لاکی‌ویژن</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: white;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 60px;
+    }
+    .boxes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .box {
+      width: 200px;
+      height: 150px;
+      background: #f2f2f2;
+      border: 2px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+    .box:hover {
+      background: #e0e0e0;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border: 2px solid #333;
+      z-index: 1000;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>لاکی‌ویژن</h1>
+
+  <div class="boxes">
+    <div class="box" onclick="openBox(0)">جعبه شانسی اول</div>
+    <div class="box" onclick="openBox(1)">جعبه شانسی دوم</div>
+    <div class="box" onclick="openBox(2)">جعبه شانسی سوم</div>
+  </div>
+
+  <div class="overlay" onclick="closePopup()"></div>
+  <div class="popup" id="popup"></div>
+
+  <script>
+    const messages = [
+      'پوچ بود. شانست رو فردا امتحان کن!',
+      'دانلود انیمه سینمایی شیطان کش',
+      'متأسفانه این جعبه خالی بود.'
+    ];
+
+    function getIPHash() {
+      const now = new Date();
+      const key = 'lastClick_' + now.getUTCDate();
+      return key;
+    }
+
+    function openBox(index) {
+      const key = getIPHash();
+      if (localStorage.getItem(key)) {
+        alert('شما قبلاً امروز امتحان کرده‌اید. لطفاً فردا برگردید.');
+        return;
+      }
+
+      const randomized = [...messages].sort(() => 0.5 - Math.random());
+      const result = randomized[index % 3];
+      document.getElementById('popup').innerText = result;
+      document.querySelector('.popup').style.display = 'block';
+      document.querySelector('.overlay').style.display = 'block';
+      localStorage.setItem(key, 'clicked');
+    }
+
+    function closePopup() {
+      document.querySelector('.popup').style.display = 'none';
+      document.querySelector('.overlay').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
